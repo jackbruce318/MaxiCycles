@@ -1,0 +1,57 @@
+﻿@model MaxiCycles.Models.Order
+
+@{
+    ViewBag.Title = "Your Basket";
+}
+
+<h2>Your Basket</h2>
+
+<div>
+    <h4>Order</h4>
+    <hr />
+    <dl class="dl-horizontal">
+
+
+        <dt>
+            @Html.DisplayNameFor(model => model.OrderTotal)
+        </dt>
+
+        <dd>
+            £@Html.DisplayFor(model => model.OrderTotal)
+        </dd>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Quantity</th>
+                    <th>Line Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderLines)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>@item.Quantity</td>
+                        <td>£@item.LineTotal</td>
+                        <td>@Html.ActionLink("Remove","Delete","OrderLines", new {id = Model.OrderId}, new { @class = "maxi-link" })</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Back", "Index", "Products", new { id = Model.OrderId }, new { @class = "maxi-link" })|
+
+    @if (Model.OrderLines.Any())
+    {
+        @Html.ActionLink("Checkout", "Checkout", new { id = Model.OrderId }, new { @class = "maxi-link" })
+
+    }
+
+
+
+</p>

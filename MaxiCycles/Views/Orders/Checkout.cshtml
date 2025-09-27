@@ -1,0 +1,126 @@
+﻿@model MaxiCycles.Models.ViewModels.CreateOrderViewModel
+
+@{
+    ViewBag.Title = "Checkout";
+}
+
+<h2>Checkout</h2>
+
+<hr />
+
+<p>Please Note: Next Day Delivery will incur an additional charge of £10</p>
+
+
+@using (Html.BeginForm())
+{
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.DisplayNameFor(model => model.DeliveryType)
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.DeliveryType, ViewBag.DeliveryList as SelectList, "Select Delivery Option", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.DeliveryType, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.DisplayNameFor(model => model.Address1)
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Address1, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Address1, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.DisplayNameFor(model => model.Address2)
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Address2, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Address2, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.DisplayNameFor(model => model.PostCode)
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.PostCode, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.PostCode, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.DisplayNameFor(model => model.DeliveryDate)
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.DeliveryDate, new { htmlAttributes = new { @class = "form-control", type = "date", min = (DateTime.Now.AddDays(2).ToString("yyyy-MM-dd"))}, value = (DateTime.Now.AddDays(2).ToString("yyyy-MM-dd")) })
+                @Html.ValidationMessageFor(model => model.DeliveryDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @Html.HiddenFor(model => model.OrderTotal)
+        @Html.HiddenFor(model => model.OrderDate)
+        @Html.HiddenFor(model => model.OrderId)
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Go To Payment" class="btn" />
+            </div>
+        </div>
+
+    </div>
+}
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            // Function to set delivery date and disable field
+            
+            function setDeliveryDate() {
+                var deliveryType = $("#DeliveryType").val();
+                var deliveryDateField = $("#DeliveryDate");
+                var today = new Date();
+                var previousDeliveryType = deliveryDateField.data('deliveryType'); // Store previous delivery type
+
+
+                //This function patches a loophole wherein a user could switch from nextday to standard delivery but the
+                //delivery date would stay as next day
+                if (deliveryType === "NextDay") {
+                    today.setDate(today.getDate() + 1); // Set delivery date to next day
+                    deliveryDateField.val(today.toISOString().split('T')[0]); 
+                    deliveryDateField.prop("disabled", true); // Disable field as delivery has been chosen for the next day
+                    deliveryDateField.data('deliveryType', 'NextDay'); 
+                } else {
+                    deliveryDateField.prop("disabled", false); // Enable field for standard delivery
+                    if (previousDeliveryType === 'NextDay') { // Check if previous delivery type was "NextDay"
+                        var currentDate = new Date(deliveryDateField.val()); // Get current delivery date
+                        currentDate.setDate(currentDate.getDate() + 1); // Move delivery date one day later
+                        deliveryDateField.val(currentDate.toISOString().split('T')[0]); // Update delivery date
+                    }
+                    deliveryDateField.data('deliveryType', 'Standard'); // Store current delivery type
+                }
+            }
+
+            // Function to check if the selected date is tomorrow and set delivery type accordingly
+            function checkDeliveryDate() {
+                var deliveryDate = new Date($("#DeliveryDate").val());
+                var tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1); // Get tomorrow's date
+
+                if (deliveryDate.getDate() === tomorrow.getDate() &&
+                    deliveryDate.getMonth() === tomorrow.getMonth() &&
+                    deliveryDate.getFullYear() === tomorrow.getFullYear()) {
+                    $("#DeliveryType").val("NextDay"); // Set delivery type to "NextDay"
+                    setDeliveryDate(); // Update delivery date and disable field
+                }
+            }
+
+
+            // Call setDeliveryDate on page load and when DeliveryType changes
+            setDeliveryDate();
+            $("#DeliveryType").change(setDeliveryDate);
+
+            // Call checkDeliveryDate when DeliveryDate changes
+            $("#DeliveryDate").change(checkDeliveryDate);
+        });
+    </script>
+}
+<div>
+    @Html.ActionLink("Return to Basket", "Details", new { id = Model.OrderId }, new { @class = "maxi-link" })
+</div>

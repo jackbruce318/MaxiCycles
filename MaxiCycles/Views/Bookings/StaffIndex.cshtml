@@ -1,0 +1,62 @@
+﻿@model IEnumerable<MaxiCycles.Models.Booking>
+
+@{
+    ViewBag.Title = "StaffIndex";
+}
+
+<h2>Technician Portal</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create" , null, new { @class = "maxi-link" })
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Member.UserName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Member.FirstName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Member.LastName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Date)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Message)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TimeSlot)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Member.UserName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Member.FirstName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Member.LastName)
+        </td>
+        <td>
+            @item.Date.ToShortDateString()
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Message)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TimeSlot)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id = item.BookingId }, new { @class = "maxi-link" }) |
+            @Html.ActionLink("Delete", "Delete", new { id = item.BookingId }, new { @class = "maxi-link" })
+        </td>
+    </tr>
+}
+
+</table>

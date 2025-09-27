@@ -1,0 +1,167 @@
+﻿@model MaxiCycles.Models.Order
+
+@{
+    ViewBag.Title = "My Order Details";
+}
+
+<h2>My Order</h2>
+
+<div>
+    <h4>Order Details</h4>
+    <hr />
+    <dl class="dl-horizontal">
+
+
+
+        <dt>
+            @Html.DisplayNameFor(model => model.OrderDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.OrderDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DateCancelled)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DateCancelled)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.OrderTotal)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.OrderTotal)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IsPaid)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IsPaid)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Address1)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Address1)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Address2)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Address2)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PostCode)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PostCode)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DeliveryDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DeliveryDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DeliveryType)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DeliveryType)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.OrderStatus)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.OrderStatus)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Cancellable)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Cancellable)
+        </dd>
+
+
+
+    </dl>
+
+    <h4>Payment Details</h4>
+    <dl>
+        <dt>
+            @Html.DisplayNameFor(model => model.Card.CardHolderName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Card.CardHolderName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Card.CardNumber)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Card.CardNumber)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Card.Cvv2)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Card.Cvv2)
+
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Card.ExpiryMonth)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Card.ExpiryMonth)
+
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Card.ExpiryYear)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Card.ExpiryYear)
+
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Card.CardType.CardTypeName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Card.CardType.CardTypeName)
+
+        </dd>
+
+    </dl>
+</div>
+<p>
+   
+    @Html.ActionLink("Back to List", "MyOrders", null, new { @class = "maxi-link" })
+</p>

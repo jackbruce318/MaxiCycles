@@ -1,0 +1,13 @@
+﻿
+@{
+    ViewBag.Title = "Report Menu";
+}
+
+<h2>Report Menu</h2> <br />
+
+@Html.ActionLink("Weekly Report", "WeeklyReport", "Admin", null , new { @class = "maxi-link" , target = "_blank" })
+<br />
+@Html.ActionLink("Monthly Report", "MonthlyReport", "Admin", null , new { @class = "maxi-link" , target = "_blank" })
+<br />
+@Html.ActionLink("Lifetime Report", "LifetimeReport", "Admin", null , new { @class = "maxi-link" , target = "_blank" })
+<br />

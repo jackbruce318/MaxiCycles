@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>@ViewBag.Title - MaxiCycles</title>
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        body {
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif, Times, serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, h1, h2, h3, h4, h5, h6, p, ul, ol, li {
+            margin: 0;
+            padding: 0;
+            background-color: lightgrey
+        }
+
+
+
+        nav {
+            background-color: grey;
+            margin-bottom: 0;
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: darkorange !important;
+        }
+
+
+
+        .container.body-content {
+            margin-top: 0;
+        }
+
+        #footerDiv {
+            width: 100%;
+            text-align: center;
+        }
+
+        #banner {
+        }
+
+        .maxi-link{
+            color: orange
+        }
+
+        .btn {
+            color: black; /* Black text */
+            border: 2px solid orange; /* Orange outline */
+            background-color: orange; 
+            padding: 10px 20px; 
+            cursor: pointer; /* Pointer cursor on hover */
+            border-radius: 5px; /* Rounded corners */
+            text-align: center; /* Centered text */
+            text-decoration: none; /* Remove underline from text */
+        }
+
+
+        
+    </style>
+
+    
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark custom-navbar-color">
+        <div class="container">
+
+
+
+            @Html.ActionLink("MaxiCycles", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li>@Html.ActionLink("Blogs", "Index", "Blog", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Shop", "Index", "Products", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Maintenance Booking", "Index", "Bookings", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Contact", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+
+
+                    @if (User.IsInRole("Social Media Manager"))
+                    {
+                        <li>@Html.ActionLink("Social Media Portal", "Index", "SocialMedia", new { area = "" }, new { @class = "nav-link" })</li>
+
+                    }
+                    @if (User.IsInRole("Stock Controller"))
+                    {
+                        <li>@Html.ActionLink("Stock Controller Portal", "Menu", "Products", new { area = "" }, new { @class = "nav-link" })</li>
+                    }
+                    @if (User.IsInRole("Accounts Clerk"))
+                    {
+                        <li>@Html.ActionLink("Accounts Clerk Portal", "Index", "AccountsClerk", new { area = "" }, new { @class = "nav-link" })</li>
+                    }
+                    @if (User.IsInRole("Technician"))
+                    {
+                        <li>@Html.ActionLink("Technician Portal", "StaffIndex", "Bookings", new { area = "" }, new { @class = "nav-link" })</li>
+                    }
+                    @if (User.IsInRole("Manager"))
+                    {
+                        <li>@Html.ActionLink("Manager Portal", "Index", "Admin", new { area = "" }, new { @class = "nav-link" })</li>
+                    }
+
+
+                </ul>
+                @Html.Partial("_LoginPartial")
+            </div>
+        </div>
+
+    </nav>
+
+
+
+    <script type="text/javascript">
+        function confirmLogout() {
+            if (confirm("Are you sure you want to log off?")) {
+                document.getElementById("logoutForm").submit();
+                alert("Logging out")
+            }
+
+            else {
+                alert("Logging Out")
+            }
+
+
+        }
+
+
+
+
+    </script>
+    <div class="container body-content">
+
+        @RenderBody()
+
+        <hr />
+        <footer>
+
+            <div id="footerDiv">
+                <p>&copy; @DateTime.Now.Year - MaxiCycles</p>
+                <img src="~/Images/maxicyclesLogo.png" alt="MaxiCycles Logo" />
+            </div>
+
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+   
+
+</body>
+</html>

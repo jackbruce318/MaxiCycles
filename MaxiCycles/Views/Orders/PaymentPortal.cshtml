@@ -1,0 +1,15 @@
+﻿
+@{
+    ViewBag.Title = "Payment Portal";
+}
+
+<h2>Select Payment Method</h2>
+
+<hr />
+
+<div>
+    @Html.ActionLink("Pay With PayPal", "PaymentWithPaypal", "Orders", new { id = ViewBag.Id }, new { @class = "maxi-link" })
+<br />
+    @Html.ActionLink("Pay By Card", "Create", "Cards", new { id = ViewBag.Id , cardId = ViewBag.CardId}, new { @class = "maxi-link" })
+</div>
+

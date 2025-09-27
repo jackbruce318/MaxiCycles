@@ -1,0 +1,15 @@
+﻿
+@{
+    ViewBag.Title = "Home";
+}
+
+<h2>Home</h2>
+
+<ul style="align-content:center">
+
+    <li>@Html.ActionLink("Shop", "Index", "Products", null, new {@class = "maxi-link"})</li>
+    <li>@Html.ActionLink("Blog", "Index", "Blog", null, new { @class = "maxi-link" })</li>
+    <li>@Html.ActionLink("Maintenance Booking", "Index", "Bookings" , null, new { @class = "maxi-link" })</li>
+
+</ul>
+

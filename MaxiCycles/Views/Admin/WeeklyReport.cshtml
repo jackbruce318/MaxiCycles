@@ -1,0 +1,77 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+@{
+    ViewBag.Title = "Lifetime Report";
+}
+
+<main aria-labelledby="title">
+    <head>
+        <title>Sales Report</title>
+        <style>
+            /* Centering and full-page styling */
+            body, html {
+                margin: 0;
+                padding: 0;
+                height: 100%;
+                width: 100%;
+            }
+
+            #chart_div {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 60vh; /* Occupies 60% of the viewport height */
+                width: 100%;
+                padding-bottom: 20px; /* Padding to create space between chart and other elements */
+            }
+
+            .centered {
+                text-align: center;
+                margin-top: 20px; /* Increased space above the button */
+            }
+        </style>
+        <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.3.1/jspdf.umd.min.js"></script>
+        <script type="text/javascript">
+            google.charts.load('current', {'packages': ['corechart']});
+            google.charts.setOnLoadCallback(drawChart);
+
+            function drawChart() {
+                var data = new google.visualization.DataTable();
+                data.addColumn('string', 'Product');
+                data.addColumn('number', 'Count');
+                var rows = [];
+                @foreach (var item in Model)
+                {
+                    <text>
+                rows.push(["@item.ProductName", @item.Count]);
+                    </text>
+                }
+                data.addRows(rows);
+
+                var options = {
+                    title: 'Purchases by Product',
+                    height: 400, //leaves space for button
+                    pieSliceText: 'percentage', // Display percentages
+                    legend: { position: 'bottom' } // Legend at the bottom
+                };
+
+                var chart = new google.visualization.PieChart(document.getElementById('chart_div'));
+                chart.draw(data, options);
+            }
+        </script>
+    </head>
+    <body>
+        <div id="chart_div"></div>
+        <div class="centered">
+            <button class="btn" onclick="window.print()">Print Report</button>
+        </div>
+    </body>
+</main>
+</html>

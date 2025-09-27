@@ -1,0 +1,102 @@
+﻿@model MaxiCycles.Models.Blog
+@using Microsoft.AspNet.Identity;
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Blog</h4>
+    <hr />
+    @if(User.IsInRole("Social Media Manager"))
+    {
+        <ul>
+            <li>@Html.ActionLink("Edit", "Edit", "SocialMedia", new { id = Model.BlogId }, new { @class = "maxi-link" })</li>
+            <li>@Html.ActionLink("Delete", "Delete", "SocialMedia", new { id = Model.BlogId }, new { @class = "maxi-link" })</li>
+        </ul>
+    }
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.PostCategory.Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PostCategory.Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.User.UserName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.User.UserName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Title)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Title)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.BodyText)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.BodyText)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PostedAt)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PostedAt)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Comments)
+        </dt>
+        
+        
+        <dd>
+            <hr />
+
+            
+             @Html.ActionLink("Leave A Comment", "Create", "Member", new { id = Model.BlogId }, new { @class = "maxi-link" })
+            
+            
+           
+
+            @foreach (var comment in Model.Comments) // loop through all of the comments tied to this post
+            {
+                <div>
+                    <b>@Html.DisplayFor(c => comment.User.UserName)</b><br />
+                    <b>@Html.DisplayFor(c => comment.Title)</b> <br />
+                    @Html.DisplayFor(c => comment.BodyText) <br />
+                    <b>@Html.DisplayNameFor(c => comment.PostedAt)</b> <br />
+                    @Html.DisplayFor(c => comment.PostedAt) <br />
+
+                    @if (User.IsInRole("Social Media Manager") || User.IsInRole("Admin") && comment.UserId != User.Identity.GetUserId())
+                    {
+                        @Html.ActionLink("Delete Comment", "DeleteComment", "SocialMedia", new { id = comment.CommentID },  new { @class = "maxi-link" })
+                    }
+
+                    @if (comment.UserId == User.Identity.GetUserId())
+                    {
+                        @Html.ActionLink("Delete My Comment", "Delete", "Member", new { id = comment.CommentID }, new { @class = "maxi-link" }) <br />
+                        @Html.ActionLink("Edit My Comment", "Edit", "Member", new { id = comment.CommentID }, new { @class = "maxi-link" })
+                    }
+                </div>
+            }
+        </dd>
+
+    </dl>
+</div>
+<p>
+    
+    @Html.ActionLink("Back to List", "Index", null , new { @class = "maxi-link" })
+</p>

@@ -1,0 +1,75 @@
+﻿@model IEnumerable<MaxiCycles.Models.User>
+
+@{
+    ViewBag.Title = "Home";
+}
+
+<h2>Manager Dashboard</h2>
+
+<br />
+
+@Html.ActionLink("Report Menu","ReportMenu" , null, new { @class = "maxi-link" })
+
+<p>
+    @Html.ActionLink("Create New Staff", "CreateEmployee" , null, new { @class = "maxi-link" }) 
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.UserName)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.FirstName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LastName)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.RegisteredAt)
+        </th>
+        
+        <th>
+            @Html.DisplayNameFor(model => model.CurrentRole)
+        </th>
+
+
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.UserName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FirstName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LastName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RegisteredAt)
+            </td>
+            
+            <td>
+                @Html.DisplayFor(modelItem => item.CurrentRole)
+            </td>
+
+
+            <td>
+                
+               
+                
+                @Html.ActionLink("Edit ", "EditStaff", new { id = item.Id }, new { @class = "maxi-link" }) |                 
+                @Html.ActionLink("Details", "Details", new { id = item.Id }, new { @class = "maxi-link" }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.Id }, new { @class = "maxi-link" }) |
+                @Html.ActionLink("Change Role", "ChangeRole", new { id = item.Id }, new { @class = "maxi-link" })|
+            </td>
+        </tr>
+    }
+
+</table>
